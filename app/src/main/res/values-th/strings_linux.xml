@@ -236,4 +236,5 @@
     <string name="settings_hours_ago">เมื่อ %1$d ชม. ที่แล้ว</string>
     <string name="settings_days_ago">เมื่อ %1$d วันที่แล้ว</string>
     <string name="licenses_use_speech">เรียกใช้โมเดลเสียงพูด</string>
+    <string name="linux_agent_dsh">เอเจนต์เขียนโค้ดของ DeepSeek</string>
 </resources>

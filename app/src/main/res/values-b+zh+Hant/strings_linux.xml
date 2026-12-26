@@ -251,4 +251,5 @@
     <string name="settings_hours_ago">%1$d 小時前</string>
     <string name="settings_days_ago">%1$d 天前</string>
     <string name="licenses_use_speech">執行語音模型</string>
+    <string name="linux_agent_dsh">DeepSeek 的程式開發代理</string>
 </resources>

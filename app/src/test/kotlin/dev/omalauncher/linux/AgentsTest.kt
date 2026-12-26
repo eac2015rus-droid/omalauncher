@@ -81,7 +81,7 @@ class AgentsTest {
     @Test fun updatesAddNodeForOpencode() {
         assertEquals(
             "if [ -z \"\$(mise ls -g node)\" ] && [ -n \"\$(mise ls -g 'opencode' 'npm:@xai-official/grok' 'npm:@moonshot-ai/kimi-code' 'qwen' " +
-                "'npm:@minimax-ai/code[allow_builds=better-sqlite3]' 'npm:@kilocode/cli' 'amp[prerelease=true]' 'npm:command-code')\" ]; " +
+                "'npm:@minimax-ai/code[allow_builds=better-sqlite3]' 'npm:@kilocode/cli' 'amp[prerelease=true]' 'npm:command-code' 'npm:@deepseek-ai/dsh[prerelease=true]')\" ]; " +
                 "then mise use -g node@lts; fi",
             MISE_NODE_FOR_AGENTS,
         )
@@ -151,6 +151,27 @@ class AgentsTest {
         // Amp reads its first message from stdin, then stays interactive.
         stub("amp", "cat")
         assertEquals(prompt + "\n", run(agentInvocation("amp", prompt)))
+        dir.deleteRecursively()
+    }
+
+    @Test fun dshStartsTheChatClientWithAndWithoutReadOnly() {
+        val prompt = "Explain \"it's quoted\"; \$(exit 17)\nand keep \$HOME literal."
+        val dir = createTempDirectory("agents").toFile()
+        File(dir, "dsh-chat").apply {
+            writeText("#!/bin/sh\nprintf '%s\\0' \"\$(basename \"\$0\")\" \"\$@\"\n")
+            setExecutable(true)
+        }
+        fun run(command: String): String {
+            val pb = ProcessBuilder("sh", "-c", command)
+            pb.environment()["PATH"] = "${dir.path}:${System.getenv("PATH")}"
+            val p = pb.start()
+            return p.inputStream.bufferedReader().use { it.readText() }.also { assertEquals(command, 0, p.waitFor()) }
+        }
+        assertEquals(listOf("dsh-chat", prompt), run(agentInvocation("dsh", prompt)).split('\u0000').dropLast(1))
+        assertEquals(
+            listOf("dsh-chat", "--read-only", prompt),
+            run(agentInvocation("dsh", prompt, readOnly = true)).split('\u0000').dropLast(1),
+        )
         dir.deleteRecursively()
     }
 

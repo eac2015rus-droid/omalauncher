@@ -136,6 +136,7 @@ val AGENTS =
         // From npm; every Amp release has a prerelease-style version (0.0.<n>-g<hash>), which mise skips unless told.
         Agent("amp", "Amp", R.string.linux_agent_amp, "amp[prerelease=true]", node = true),
         Agent("commandcode", "Command Code", R.string.linux_agent_commandcode, "npm:command-code"),
+        Agent("dsh", "DeepSeek Harness", R.string.linux_agent_dsh, "npm:@deepseek-ai/dsh[prerelease=true]", command = "dsh-chat"),
     )
 
 /**
@@ -223,6 +224,7 @@ fun agentInvocation(
         agentBin == "kiro-cli" -> "kiro-cli chat -- $quoted"
         agentBin == "mcode" || agentBin == "devin" || agentBin == "commandcode" -> "$agentBin -- $quoted"
         agentBin == "amp" -> "printf '%s\\n' $quoted | amp"
+        agentBin == "dsh" -> if (readOnly) "dsh-chat --read-only $quoted" else "dsh-chat $quoted"
         else -> "$agentBin $quoted"
     }
 }

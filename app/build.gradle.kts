@@ -23,9 +23,9 @@ android {
     ndkVersion = shellValue(prootScript, "NDK_VERSION")
 
     defaultConfig {
-        applicationId = "dev.omalauncher"
-        versionCode = 62
-        versionName = "2.3.0"
+        applicationId = "dev.omalauncher.dsh"
+        versionCode = 63
+        versionName = "2.3.1"
         minSdk = 29
         targetSdk = 37
         ndk { abiFilters += "arm64-v8a" }

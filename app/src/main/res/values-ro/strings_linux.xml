@@ -246,4 +246,5 @@
     <string name="settings_hours_ago">acum %1$d h</string>
     <string name="settings_days_ago">acum %1$d z</string>
     <string name="licenses_use_speech">rulează modelele de vorbire</string>
+    <string name="linux_agent_dsh">Agentul de programare de la DeepSeek</string>
 </resources>

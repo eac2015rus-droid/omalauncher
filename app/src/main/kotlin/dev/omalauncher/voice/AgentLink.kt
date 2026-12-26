@@ -171,4 +171,5 @@ val VOICE_LINKS: Map<String, (write: (String) -> Unit) -> AgentLink> =
         "agy" to { w -> AcpLink(w, "agy acp") },
         "hermes" to { w -> AcpLink(w, "hermes-acp") },
         "pi" to ::PiLink,
+        "dsh" to { w -> AcpLink(w, "dsh --profile acp") },
     )

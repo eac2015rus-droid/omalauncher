@@ -903,7 +903,8 @@ class WidgetEngine(
             AgentGuide.GLOBAL_FILES.map { Managed.text(File(proot.home, it), Policy.Seeded) { AgentGuide.pointer(limits) } } +
             listOf("owl-check", "owl-send").map { bin ->
                 Managed.asset(context, "$bin.sh", File(proot.rootfs, "usr/local/bin/$bin"), Policy.Owned, executable = true)
-            }
+            } +
+            listOf(Managed.asset(context, "dsh-chat.mjs", File(proot.rootfs, "usr/local/bin/dsh-chat"), Policy.Owned, executable = true))
 
     companion object {
         private const val TERMINAL_ASSET = "45-terminal.owl"

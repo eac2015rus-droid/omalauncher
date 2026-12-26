@@ -241,4 +241,5 @@
     <string name="settings_hours_ago">%1$d órája</string>
     <string name="settings_days_ago">%1$d napja</string>
     <string name="licenses_use_speech">a beszédmodelleket futtatja</string>
+    <string name="linux_agent_dsh">A DeepSeek kódolóügynöke</string>
 </resources>

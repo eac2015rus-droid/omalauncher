@@ -4,7 +4,7 @@ import dev.omalauncher.theme.StyleStore
 
 internal object AgentGuide {
     /** Global instructions of agents that don't read ~/AGENTS.md or ~/CLAUDE.md from a project of their own: Codex, OpenCode, Qwen Code, and Claude Code outside ~. */
-    val GLOBAL_FILES = listOf(".claude/CLAUDE.md", ".codex/AGENTS.md", ".config/opencode/AGENTS.md", ".qwen/QWEN.md")
+    val GLOBAL_FILES = listOf(".claude/CLAUDE.md", ".codex/AGENTS.md", ".config/opencode/AGENTS.md", ".qwen/QWEN.md", ".dsh/AGENTS.md", ".agents/AGENTS.md")
 
     private val GLOBAL_POINTER =
         """

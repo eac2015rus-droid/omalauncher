@@ -1,0 +1,1 @@
+2.3.1 (fork). DeepSeek Harness (dsh) is now one of the coding agents: install it from Settings > Agents, chat with it in an interactive terminal, and talk to it in Voice. This fork has its own app id and signing key, so it installs next to the original Omalauncher.
