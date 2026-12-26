@@ -341,6 +341,13 @@
             android:label="Command Code"
             android:targetActivity=".LinuxWindowActivity" />
 
+        <activity-alias
+            android:name=".DshWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_dsh"
+            android:label="DeepSeek Harness"
+            android:targetActivity=".LinuxWindowActivity" />
+
         <!-- One task per owl app, named after it; launched with its file name in the intent's data. -->
         <activity
             android:name=".OwlAppActivity"
